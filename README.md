@@ -50,7 +50,7 @@ brew install --build-from-source blogabe/xplanet/xplanet --with-cspice --without
 
 ### Updating an existing installation
 
-If you use the managed launcher, use its [update command](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#update) instead of upgrading the formula on its own. It coordinates the launcher and renderer and restarts a running desktop after a successful reinstall.
+If you use the managed launcher, use its [update command](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#restart-preflight-and-renderer-updates) instead of upgrading the formula on its own. It coordinates the launcher and renderer and restarts a running desktop after a successful reinstall.
 
 For a standalone install, run:
 
