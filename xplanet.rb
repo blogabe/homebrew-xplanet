@@ -1,3 +1,6 @@
+require "shellwords"
+require "zlib"
+
 class Xplanet < Formula
   desc "Create HQ wallpapers of planet Earth"
   homepage "https://xplanet.sourceforge.io/"
@@ -81,18 +84,35 @@ class Xplanet < Formula
   end
 
   test do
-    assert_predicate bin/"xplanet", :executable?
-    output = shell_output("#{bin}/xplanet -version")
+    renderer = bin/"xplanet"
+    helper = bin/"xplanet-desktop"
+    assert_predicate renderer, :executable?
+    output = shell_output([renderer.to_s, "-version"].shelljoin)
     assert_match "Xplanet #{version}", output
     assert_match "TLE catalog IDs: Alpha-5", output
     assert_includes output.lines.map(&:chomp), "Frame pipe: 1"
-    assert_predicate bin/"xplanet-desktop", :executable?
-    assert_match "Usage: xplanet-desktop", shell_output("#{bin}/xplanet-desktop --help")
-    if output.lines.map(&:strip).include?("JPEG")
-      frame_hash = shell_output("#{bin}/xplanet-desktop --check-frame 160x80 " \
-                                "#{bin}/xplanet #{testpath} 1 10 1 -- " \
-                                "-target earth -projection rectangular -date 20261125.120000")
-      assert_match(/\A[0-9a-f]{64}\n\z/, frame_hash)
+    assert_predicate helper, :executable?
+    assert_match "Usage: xplanet-desktop", shell_output([helper.to_s, "--help"].shelljoin)
+    # The desktop transport requires PNG, not optional JPEG stock textures.
+    # Supply both maps explicitly so this smoke runs even without JPEG or TIFF.
+    png_chunk = lambda do |type, data|
+      [data.bytesize].pack("N") + type + data + [Zlib.crc32(type + data)].pack("N")
     end
+    row = "\0" + [20, 40, 80, 90, 120, 30].pack("C*") * 4
+    map_png = "\x89PNG\r\n\x1a\n".b
+    map_png += png_chunk.call("IHDR", [8, 4, 8, 2, 0, 0, 0].pack("NNCCCCC"))
+    map_png += png_chunk.call("IDAT", Zlib.deflate(row * 4))
+    map_png += png_chunk.call("IEND", "".b)
+    (testpath/"images").mkpath
+    (testpath/"images/transport.png").binwrite(map_png)
+    config = testpath/"transport.conf"
+    config.write("[earth]\nmap=transport.png\nnight_map=transport.png\n")
+    command = [
+      helper, "--check-frame", "160x80", renderer, testpath, "1", "10", "1", "--",
+      "-config", config, "-searchdir", testpath, "-target", "earth", "-projection", "rectangular",
+      "-date", "20261125.120000",
+    ]
+    frame_hash = shell_output(command.map(&:to_s).shelljoin)
+    assert_match(/\A[0-9a-f]{64}\n\z/, frame_hash)
   end
 end
