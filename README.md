@@ -2,10 +2,11 @@
 
 Xplanet Homebrew formula hosted on a personal tap to retain custom build options. See [no more options in formula](https://github.com/Homebrew/homebrew-core/issues/31510) and [no more options for default dependencies](https://github.com/Homebrew/brew/pull/2482) for background.
 
-This tap builds Xplanet **1.6.0** for macOS 13 or later from
+This tap builds Xplanet for macOS 13 or later from
 [a maintained fork](https://github.com/blogabe/xplanet-src) of
-[Hari Nair’s Xplanet](https://xplanet.sourceforge.io/). It installs the standalone
-renderer and the fileless desktop helper together and does not require Subversion.
+[Hari Nair’s Xplanet](https://xplanet.sourceforge.io/). The [formula](xplanet.rb)
+shows the exact version it installs. It builds the standalone renderer and the
+fileless desktop helper together and does not require Subversion.
 
 ## Installation
 
@@ -70,11 +71,15 @@ brew upgrade --build-from-source blogabe/xplanet/xplanet
 
 To rebuild an already-current installation, use `brew reinstall --build-from-source blogabe/xplanet/xplanet`. Homebrew can reuse previous installation options, including the legacy
 `--without-jpeg` alias. Review retired choices before rebuilding: PNG is
-required in 1.6.0 even if an older install omitted it. See the [Homebrew command reference](https://docs.brew.sh/Manpage) for details.
+required by the current tap even if an older install omitted it. See the [Homebrew command reference](https://docs.brew.sh/Manpage) for details.
 
 ## Source and build details
 
-For a direct build, download the named [`xplanet-1.6.0.tar.gz` release asset](https://github.com/blogabe/xplanet-src/releases/download/v1.6.0/xplanet-1.6.0.tar.gz), not GitHub’s automatic “Source code” archives. The formula pins the release asset’s SHA-256. Build instructions and the renderer’s history are in [xplanet-src](https://github.com/blogabe/xplanet-src).
+For a direct build, use the named `xplanet-VERSION.tar.gz` asset at the URL
+in the [formula](xplanet.rb), not GitHub’s automatic “Source code” archives.
+The formula pins that asset’s SHA-256. See the
+[renderer releases](https://github.com/blogabe/xplanet-src/releases) for notes
+and [xplanet-src](https://github.com/blogabe/xplanet-src) for build instructions.
 
 For macOS Finder Automation troubleshooting, see the [recovery guide](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#finder-automation-permission).
 
