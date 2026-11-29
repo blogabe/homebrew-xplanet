@@ -14,11 +14,13 @@ Tap this repository and build Xplanet from source:
 
 ```sh
 brew tap blogabe/xplanet
-brew trust blogabe/xplanet
 brew install --build-from-source blogabe/xplanet/xplanet
 ```
 
-Use the fully qualified formula name to select this tap's custom options. Homebrew may still install dependencies from bottles when available.
+Use the fully qualified formula name to select this tap's custom options.
+Homebrew [trusts that formula](https://docs.brew.sh/Tap-Trust) when you install
+it by its full name; there is no need to trust the whole tap. Homebrew may
+still install dependencies from bottles when available.
 
 ### Options
 
