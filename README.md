@@ -2,8 +2,8 @@
 
 Xplanet Homebrew formula hosted on a personal tap to retain custom build options. See [no more options in formula](https://github.com/Homebrew/homebrew-core/issues/31510) and [no more options for default dependencies](https://github.com/Homebrew/brew/pull/2482) for background.
 
-This tap builds Xplanet for macOS 13 or later from
-[a maintained fork](https://github.com/blogabe/xplanet-src) of
+This tap builds the legacy Xplanet 1.6.2 formula for macOS 13 or later from
+[the C/C++ source repository](https://github.com/blogabe/xplanet-legacy), a fork of
 [Hari Nair’s Xplanet](https://xplanet.sourceforge.io/). The [formula](xplanet.rb)
 shows the exact version it installs. It builds the standalone renderer and the
 fileless desktop helper together and does not require Subversion.
@@ -118,8 +118,8 @@ required by the current tap even if an older install omitted it. See the [Homebr
 For a direct build, use the named `xplanet-VERSION.tar.gz` asset at the URL
 in the [formula](xplanet.rb), not GitHub’s automatic “Source code” archives.
 The formula pins that asset’s SHA-256. See the
-[renderer releases](https://github.com/blogabe/xplanet-src/releases) for notes
-and [xplanet-src](https://github.com/blogabe/xplanet-src) for build instructions.
+[renderer releases](https://github.com/blogabe/xplanet-legacy/releases) for notes
+and [xplanet-legacy](https://github.com/blogabe/xplanet-legacy) for build instructions.
 
 For macOS Finder Automation troubleshooting, see the [recovery guide](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#finder-automation-permission).
 
