@@ -4,7 +4,7 @@ require "zlib"
 class Xplanet < Formula
   desc "Create HQ wallpapers of planet Earth"
   homepage "https://xplanet.sourceforge.io/"
-  url "https://github.com/blogabe/xplanet-src/releases/download/v1.6.2/xplanet-1.6.2.tar.gz"
+  url "https://github.com/blogabe/xplanet-legacy/releases/download/v1.6.2/xplanet-1.6.2.tar.gz"
   sha256 "104316b5415cfbf5322cb323acf83f393efc2614a8627a2479312859b5a19f21"
   version "1.6.2"
   license "GPL-2.0-or-later"

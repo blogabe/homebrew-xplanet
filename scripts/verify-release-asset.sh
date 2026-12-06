@@ -27,7 +27,7 @@ url=$(field url)
 expected=$(field sha256)
 printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' ||
     fail 'formula does not declare a plain release version'
-[ "$url" = "https://github.com/blogabe/xplanet-src/releases/download/v$version/xplanet-$version.tar.gz" ] ||
+[ "$url" = "https://github.com/blogabe/xplanet-legacy/releases/download/v$version/xplanet-$version.tar.gz" ] ||
     fail 'formula URL is not the named renderer release tarball for its version'
 [ "${#expected}" -eq 64 ] && printf '%s\n' "$expected" | grep -Eq '^[0-9a-f]{64}$' ||
     fail 'formula does not declare exactly one SHA-256'
