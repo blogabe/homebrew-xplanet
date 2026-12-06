@@ -10,8 +10,11 @@ fileless desktop helper together and does not require Subversion.
 
 ## Xplanet 2 on macOS
 
-Both formulas build locally from the same pinned Xplanet 2 source. Choose one:
-both put `xplanet2` on PATH; neither replaces the 1.6.2 `xplanet` command.
+Both formulas build locally from the same pinned Xplanet 2 source and are
+supported on Apple silicon with macOS Sequoia (15) or later. Homebrew installs
+the build dependencies, including Rust; this is not a prebuilt bottle.
+Choose one formula: both put `xplanet2` on PATH, and neither replaces the
+1.6.2 `xplanet` command.
 
 | Formula | When to choose it |
 | --- | --- |
@@ -23,7 +26,7 @@ supported SPK (`.bsp`) kernels for positions at the requested time.
 A kernel must cover the object and date in your scene. This variant enables
 that capability; it does **not** download kernels, automatically use SPICE
 in every scene, or make ordinary Earth wallpapers faster.
-See the [scene-file guide](https://github.com/blogabe/xplanet-renderer/blob/v2.0.0/docs/scene-files.md) for the `[spice]` section and an example kernel.
+See the [scene-file guide](https://github.com/blogabe/xplanet-renderer/blob/main/docs/scene-files.md) for the `[spice]` section and an example kernel.
 
 Install the CSPICE variant once and upgrade that same formula to keep the
 feature enabled. No kit or feature flag needs to be added on later upgrades.
@@ -41,10 +44,11 @@ brew upgrade blogabe/xplanet/xplanet2-cspice
 If the regular 2.0 renderer is already installed, switch when no v2
 wallpaper job is running: `brew uninstall blogabe/xplanet/xplanet2`, then
 install the CSPICE variant. Do not uninstall `xplanet` (1.6.2). For a
-launcher-managed desktop, select the CSPICE binary as a custom renderer
-instead of using the launcher’s standard Homebrew install/update action.
-The binary is at `$(brew --prefix xplanet2-cspice)/bin/xplanet2`. Review
-and reselect a previously saved TOML scene after replacing its renderer.
+launcher-managed desktop, select CSPICE through
+`./scripts/xplanet.sh install --homebrew-v2-cspice --defaults` from the
+launcher checkout. After it saves the Homebrew binding,
+`./scripts/xplanet.sh update --keep-options` keeps the same variant.
+Review and reselect a previously saved TOML scene after replacing its renderer.
 
 ## Xplanet 1.6.2 installation
 
