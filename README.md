@@ -8,7 +8,45 @@ This tap builds Xplanet for macOS 13 or later from
 shows the exact version it installs. It builds the standalone renderer and the
 fileless desktop helper together and does not require Subversion.
 
-## Installation
+## Xplanet 2 on macOS
+
+Both formulas build locally from the same pinned Xplanet 2 source. Choose one:
+both put `xplanet2` on PATH; neither replaces the 1.6.2 `xplanet` command.
+
+| Formula | When to choose it |
+| --- | --- |
+| [`xplanet2`](xplanet2.rb) | Everyday planet and Earth wallpaper scenes. It uses built-in ephemerides and does not need CSPICE. |
+| [`xplanet2-cspice`](xplanet2-cspice.rb) | Scenes that need to use JPL or mission-provided SPICE ephemerides, such as reconstructing a spacecraft flyby from a mission trajectory kernel. It also runs ordinary scenes. |
+
+CSPICE is NASA/JPL's C toolkit for reading SPICE data. The renderer uses
+supported SPK (`.bsp`) kernels for positions at the requested time.
+A kernel must cover the object and date in your scene. This variant enables
+that capability; it does **not** download kernels, automatically use SPICE
+in every scene, or make ordinary Earth wallpapers faster.
+See the [scene-file guide](https://github.com/blogabe/xplanet-renderer/blob/v2.0.0/docs/scene-files.md) for the `[spice]` section and an example kernel.
+
+Install the CSPICE variant once and upgrade that same formula to keep the
+feature enabled. No kit or feature flag needs to be added on later upgrades.
+
+```zsh
+brew install blogabe/xplanet/xplanet2-cspice
+xplanet2 -version  # Look for CSPICE_N followed by the toolkit version.
+```
+
+```zsh
+brew update
+brew upgrade blogabe/xplanet/xplanet2-cspice
+```
+
+If the regular 2.0 renderer is already installed, switch when no v2
+wallpaper job is running: `brew uninstall blogabe/xplanet/xplanet2`, then
+install the CSPICE variant. Do not uninstall `xplanet` (1.6.2). For a
+launcher-managed desktop, select the CSPICE binary as a custom renderer
+instead of using the launcher’s standard Homebrew install/update action.
+The binary is at `$(brew --prefix xplanet2-cspice)/bin/xplanet2`. Review
+and reselect a previously saved TOML scene after replacing its renderer.
+
+## Xplanet 1.6.2 installation
 
 Tap this repository and build Xplanet from source:
 
