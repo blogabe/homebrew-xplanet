@@ -1,0 +1,37 @@
+name: Verify pinned release archives
+
+on:
+  pull_request:
+    paths:
+      - 'xplanet.rb'
+      - 'xplanet2.rb'
+      - 'xplanet2-cspice.rb'
+      - 'scripts/verify-release-asset.sh'
+      - '.github/workflows/release-pins.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'xplanet.rb'
+      - 'xplanet2.rb'
+      - 'xplanet2-cspice.rb'
+      - 'scripts/verify-release-asset.sh'
+      - '.github/workflows/release-pins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-pins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Exercise offline pin verification
+        run: sh scripts/test-verify-release-asset.sh
+      - name: Verify the legacy release pin
+        run: sh scripts/verify-release-asset.sh "$GITHUB_SHA"
+      - name: Verify both Xplanet 2 formulas pin the same public source archive
+        run: sh scripts/verify-release-asset.sh --paired-v2 "$GITHUB_SHA"
