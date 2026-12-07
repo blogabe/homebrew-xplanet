@@ -10,15 +10,9 @@ fileless desktop helper together and does not require Subversion.
 
 ## Xplanet 2 on macOS
 
-The full-profile recipe makes [`xplanet2`](xplanet2.rb) the regular
-installation, with CSPICE built in. This transition is staged for the next
-release; the published 2.2.0 tap still has the original two options. The
-macOS build remains Apple silicon on Sequoia (15) or newer and builds
-from pinned source. Existing `xplanet2-cspice` installations keep their
-old formula available during the switch. The separate 1.6.2 `xplanet`
-formula is unchanged.
-
-After the full build is published:
+Starting with 2.2.1, [`xplanet2`](xplanet2.rb) is the only Xplanet 2
+formula. It builds from pinned source with CSPICE on Apple silicon running
+macOS Sequoia (15) or later. The separate 1.6.2 `xplanet` formula is unchanged.
 
 ```zsh
 brew install blogabe/xplanet/xplanet2
@@ -26,11 +20,12 @@ xplanet2 -version  # Check for CSPICE_N followed by the toolkit version.
 ```
 
 Keep updating the same name once you are on `xplanet2`. If you already
-use `xplanet2-cspice`, do not overwrite its links or uninstall it first.
+use the retired 2.2.0 `xplanet2-cspice` keg, do not overwrite its links or
+uninstall it first. Once the 2.2.1 tap is live, switch once to `xplanet2`.
 For a managed install, follow the
 [launcher switch and rollback procedure](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#switch-homebrew-variants)
 so the saved renderer binding and any reviewed scene are handled. For a
-standalone install, unlink `xplanet2-cspice`, install `xplanet2`, and verify
+standalone install, run `brew unlink xplanet2-cspice`, install `xplanet2`, and verify
 CSPICE before removing the previous keg. On failure, unlink the new keg
 if linked and relink the old one.
 

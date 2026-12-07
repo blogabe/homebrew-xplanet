@@ -13,8 +13,6 @@ class Xplanet2 < Formula
   depends_on "rust" => :build
   depends_on "jpeg-turbo"
 
-  conflicts_with "xplanet2-cspice", because: "both install the xplanet2 command"
-
   def install
     cspice_lib = Formula["cspice"].opt_lib
     odie "Homebrew CSPICE static library not found" unless (cspice_lib/"libcspice.a").file?
