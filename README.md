@@ -41,7 +41,7 @@ brew update
 brew upgrade blogabe/xplanet/xplanet2-cspice
 ```
 
-If the regular 2.0 renderer is already installed, switch when no v2
+If the standard Xplanet 2 formula is already installed, switch when no v2
 wallpaper job is running: `brew uninstall blogabe/xplanet/xplanet2`, then
 install the CSPICE variant. Do not uninstall `xplanet` (1.6.2). For a
 launcher-managed desktop, select CSPICE through
