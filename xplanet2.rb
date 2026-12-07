@@ -1,16 +1,15 @@
 class Xplanet2 < Formula
   desc "Xplanet 2 renderer and macOS presenter"
   homepage "https://github.com/blogabe/xplanet-renderer"
-  url "https://github.com/blogabe/xplanet-renderer/releases/download/v2.0.2/xplanet-2.0.2-source.tar.gz"
-  sha256 "340fb50d7c85843f815710efccf5ea070830f733ca1e4ce4e63d3b415b15d1c9"
-  version "2.0.2"
+  url "https://github.com/blogabe/xplanet-renderer/releases/download/v2.1.0/xplanet-2.1.0-source.tar.gz"
+  sha256 "cee854df6c2dbdf51e9a682b22fd8fea9e403670746e5f34f37a5858aedf56ae"
+  version "2.1.0"
   license all_of: ["GPL-2.0-or-later", "MIT"]
 
   depends_on macos: :sequoia
   depends_on arch: :arm64
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "freetype"
   depends_on "jpeg-turbo"
 
   def install
