@@ -12,6 +12,8 @@ class Xplanet2 < Formula
   depends_on "rust" => :build
   depends_on "jpeg-turbo"
 
+  conflicts_with "xplanet2-cspice", because: "both install the xplanet2 command"
+
   def install
     # The 1.6.2 formula owns its public helper and share/xplanet tree.
     # Keep this candidate's helper, data, and notices in its private keg.
@@ -31,8 +33,9 @@ class Xplanet2 < Formula
     assert_equal private_renderer.realpath, renderer.realpath
     assert_predicate presenter, :executable?
     assert_match /^\.TH XPLANET2 1 /, (man1/"xplanet2.1").read
-    assert_match "#{version} (Rust renderer; TOML runtime)",
-                 shell_output("#{renderer} -version")
+    version_output = shell_output("#{renderer} -version")
+    assert_match "#{version} (Rust renderer; TOML runtime)", version_output
+    refute_match(/^\s+CSPICE_N\d+$/, version_output)
     assert_match "Usage: xplanet-desktop", shell_output("#{presenter} --help")
     system renderer, "--scene", sample, "--output", testpath/"frame.png"
     assert_equal "\x89PNG\r\n\x1a\n".b, (testpath/"frame.png").binread(8)

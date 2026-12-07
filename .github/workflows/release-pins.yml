@@ -7,6 +7,7 @@ on:
       - 'xplanet2.rb'
       - 'xplanet2-cspice.rb'
       - 'scripts/verify-release-asset.sh'
+      - 'scripts/test-verify-release-asset.sh'
       - '.github/workflows/release-pins.yml'
   push:
     branches: [main]
@@ -15,6 +16,7 @@ on:
       - 'xplanet2.rb'
       - 'xplanet2-cspice.rb'
       - 'scripts/verify-release-asset.sh'
+      - 'scripts/test-verify-release-asset.sh'
       - '.github/workflows/release-pins.yml'
   workflow_dispatch:
 
