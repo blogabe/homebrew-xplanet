@@ -1,9 +1,9 @@
 class Xplanet2Cspice < Formula
   desc "Xplanet 2 renderer with JPL CSPICE and macOS presenter"
   homepage "https://github.com/blogabe/xplanet-renderer"
-  url "https://github.com/blogabe/xplanet-renderer/releases/download/v2.0.2/xplanet-2.0.2-source.tar.gz"
-  sha256 "340fb50d7c85843f815710efccf5ea070830f733ca1e4ce4e63d3b415b15d1c9"
-  version "2.0.2"
+  url "https://github.com/blogabe/xplanet-renderer/releases/download/v2.1.0/xplanet-2.1.0-source.tar.gz"
+  sha256 "cee854df6c2dbdf51e9a682b22fd8fea9e403670746e5f34f37a5858aedf56ae"
+  version "2.1.0"
   license all_of: ["GPL-2.0-or-later", "MIT"]
 
   depends_on macos: :sequoia
@@ -11,7 +11,6 @@ class Xplanet2Cspice < Formula
   depends_on "cspice" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "freetype"
   depends_on "jpeg-turbo"
 
   conflicts_with "xplanet2", because: "both install the xplanet2 command"
@@ -21,12 +20,9 @@ class Xplanet2Cspice < Formula
     odie "Homebrew CSPICE static library not found" unless (cspice_lib/"libcspice.a").file?
 
     ENV["CSPICE_LIB_DIR"] = cspice_lib.to_s
-    # Extend the verified 2.0.2 build recipe without changing the release archive.
-    features = "features=png-codec,toml-runtime,jpeg-turbo-codec,freetype-text,tiff-codec,gif-codec,pnm-codec"
-    inreplace "build-package.sh", features, "#{features},cspice"
     # The 1.6.2 formula owns its public helper and share/xplanet tree.
     # Keep this variant's helper, data, and notices in its private keg.
-    system "sh", "build-package.sh", libexec
+    system "sh", "build-package.sh", libexec, "--with-cspice"
     bin.install_symlink libexec/"bin/xplanet2"
     man1.install_symlink libexec/"share/man/man1/xplanet2.1"
   end
