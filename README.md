@@ -10,45 +10,34 @@ fileless desktop helper together and does not require Subversion.
 
 ## Xplanet 2 on macOS
 
-Both formulas build locally from the same pinned Xplanet 2 source and are
-supported on Apple silicon with macOS Sequoia (15) or later. Homebrew installs
-the build dependencies, including Rust; this is not a prebuilt bottle.
-Choose one formula: both put `xplanet2` on PATH, and neither replaces the
-1.6.2 `xplanet` command.
+The full-profile recipe makes [`xplanet2`](xplanet2.rb) the regular
+installation, with CSPICE built in. This transition is staged for the next
+release; the published 2.2.0 tap still has the original two options. The
+macOS build remains Apple silicon on Sequoia (15) or newer and builds
+from pinned source. Existing `xplanet2-cspice` installations keep their
+old formula available during the switch. The separate 1.6.2 `xplanet`
+formula is unchanged.
 
-| Formula | When to choose it |
-| --- | --- |
-| [`xplanet2`](xplanet2.rb) | Everyday planet and Earth wallpaper scenes. It uses built-in ephemerides and does not need CSPICE. |
-| [`xplanet2-cspice`](xplanet2-cspice.rb) | Scenes that need to use JPL or mission-provided SPICE ephemerides, such as reconstructing a spacecraft flyby from a mission trajectory kernel. It also runs ordinary scenes. |
-
-CSPICE is NASA/JPL's C toolkit for reading SPICE data. The renderer uses
-supported SPK (`.bsp`) kernels for positions at the requested time.
-A kernel must cover the object and date in your scene. This variant enables
-that capability; it does **not** download kernels, automatically use SPICE
-in every scene, or make ordinary Earth wallpapers faster.
-See the [scene-file guide](https://github.com/blogabe/xplanet-renderer/blob/main/docs/scene-files.md) for the `[spice]` section and an example kernel.
-
-Install the CSPICE variant once and upgrade that same formula to keep the
-feature enabled. No kit or feature flag needs to be added on later upgrades.
+After the full build is published:
 
 ```zsh
-brew install blogabe/xplanet/xplanet2-cspice
-xplanet2 -version  # Look for CSPICE_N followed by the toolkit version.
+brew install blogabe/xplanet/xplanet2
+xplanet2 -version  # Check for CSPICE_N followed by the toolkit version.
 ```
 
-```zsh
-brew update
-brew upgrade blogabe/xplanet/xplanet2-cspice
-```
+Keep updating the same name once you are on `xplanet2`. If you already
+use `xplanet2-cspice`, do not overwrite its links or uninstall it first.
+For a managed install, follow the
+[launcher switch and rollback procedure](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#switch-homebrew-variants)
+so the saved renderer binding and any reviewed scene are handled. For a
+standalone install, unlink `xplanet2-cspice`, install `xplanet2`, and verify
+CSPICE before removing the previous keg. On failure, unlink the new keg
+if linked and relink the old one.
 
-If the standard Xplanet 2 formula is already installed, switch when no v2
-wallpaper job is running: `brew uninstall blogabe/xplanet/xplanet2`, then
-install the CSPICE variant. Do not uninstall `xplanet` (1.6.2). For a
-launcher-managed desktop, select CSPICE through
-`./scripts/xplanet.sh install --homebrew-v2-cspice --defaults` from the
-launcher checkout. After it saves the Homebrew binding,
-`./scripts/xplanet.sh update --keep-options` keeps the same variant.
-Review and reselect a previously saved TOML scene after replacing its renderer.
+CSPICE reads JPL or mission-provided SPK (`.bsp`) kernels. It does not
+download them or change ordinary scenes, which still use the built-in
+ephemerides. See the [scene-file guide](https://github.com/blogabe/xplanet-renderer/blob/main/docs/scene-files.md)
+for the `[spice]` section.
 
 ## Xplanet 1.6.2 installation
 
