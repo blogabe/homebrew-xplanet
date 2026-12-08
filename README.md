@@ -19,15 +19,26 @@ brew install blogabe/xplanet/xplanet2
 xplanet2 -version  # Check for CSPICE_N followed by the toolkit version.
 ```
 
-Keep updating the same name once you are on `xplanet2`. If you already
-use the retired 2.2.0 `xplanet2-cspice` keg, do not overwrite its links or
-uninstall it first. Once the 2.2.1 tap is live, switch once to `xplanet2`.
-For a managed install, follow the
-[launcher switch and rollback procedure](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#switch-homebrew-variants)
-so the saved renderer binding and any reviewed scene are handled. For a
-standalone install, run `brew unlink xplanet2-cspice`, install `xplanet2`, and verify
-CSPICE before removing the previous keg. On failure, unlink the new keg
-if linked and relink the old one.
+Homebrew installs the build dependencies, including Rust. This is a source
+build, not a bottle. On Intel Mac, Linux or Windows, see the [full Xplanet
+portable install guide](https://github.com/blogabe/Xplanet/blob/main/docs/portable-install.md)
+instead.
+
+If you already use `xplanet2`, stay on that name. For a standalone upgrade,
+run `brew update`, then
+`HOMEBREW_NO_INSTALL_CLEANUP=1 brew upgrade blogabe/xplanet/xplanet2`.
+For a managed install, follow the [launcher update and rollback
+instructions](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#xplanet-build-choices).
+Re-review and select a saved scene after its renderer changes.
+
+If you use the retired 2.2.0 `xplanet2-cspice` keg, switch to `xplanet2`
+once the 2.2.1 tap is live. Follow the [launcher switch and rollback
+procedure](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#switch-homebrew-variants)
+for a managed install. For a standalone install, run `brew unlink xplanet2-cspice` if the old keg
+is linked, then run `HOMEBREW_NO_INSTALL_CLEANUP=1 brew install blogabe/xplanet/xplanet2`.
+Verify the new version and CSPICE before removing the old keg. On failure,
+unlink the new keg if linked and relink the old one. Never force links or
+uninstall 1.6.2 `xplanet` as part of the switch.
 
 CSPICE reads JPL or mission-provided SPK (`.bsp`) kernels. It does not
 download them or change ordinary scenes, which still use the built-in
