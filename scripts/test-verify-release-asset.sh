@@ -62,4 +62,12 @@ git add xplanet2-cspice.rb
 git commit -qm 'invalid URL'
 fail_if_ok verify --paired-v2 "$(git rev-parse HEAD)" source
 grep -q 'URL is not its named release tarball' stderr
+# The release cutover removes the variant while historical commits stay verifiable.
+git rm -q xplanet2-cspice.rb
+git commit -qm 'canonical formula only'
+canonical=$(git rev-parse HEAD)
+verify --formula xplanet2 "$canonical" source | grep -qx 'formula=xplanet2'
+fail_if_ok verify --formula xplanet2-cspice "$canonical" source
+grep -q 'no xplanet2-cspice.rb' stderr
+verify --paired-v2 "$base" source | grep -qx 'formula=paired-v2'
 printf 'Release pin fixtures passed.\n'

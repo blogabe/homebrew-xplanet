@@ -35,5 +35,5 @@ jobs:
         run: sh scripts/test-verify-release-asset.sh
       - name: Verify the legacy release pin
         run: sh scripts/verify-release-asset.sh "$GITHUB_SHA"
-      - name: Verify both Xplanet 2 formulas pin the same public source archive
-        run: sh scripts/verify-release-asset.sh --paired-v2 "$GITHUB_SHA"
+      - name: Verify the canonical Xplanet 2 source archive
+        run: sh scripts/verify-release-asset.sh --formula xplanet2 "$GITHUB_SHA"

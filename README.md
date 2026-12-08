@@ -10,45 +10,40 @@ fileless desktop helper together and does not require Subversion.
 
 ## Xplanet 2 on macOS
 
-Both formulas build locally from the same pinned Xplanet 2 source and are
-supported on Apple silicon with macOS Sequoia (15) or later. Homebrew installs
-the build dependencies, including Rust; this is not a prebuilt bottle.
-Choose one formula: both put `xplanet2` on PATH, and neither replaces the
-1.6.2 `xplanet` command.
-
-| Formula | When to choose it |
-| --- | --- |
-| [`xplanet2`](xplanet2.rb) | Everyday planet and Earth wallpaper scenes. It uses built-in ephemerides and does not need CSPICE. |
-| [`xplanet2-cspice`](xplanet2-cspice.rb) | Scenes that need to use JPL or mission-provided SPICE ephemerides, such as reconstructing a spacecraft flyby from a mission trajectory kernel. It also runs ordinary scenes. |
-
-CSPICE is NASA/JPL's C toolkit for reading SPICE data. The renderer uses
-supported SPK (`.bsp`) kernels for positions at the requested time.
-A kernel must cover the object and date in your scene. This variant enables
-that capability; it does **not** download kernels, automatically use SPICE
-in every scene, or make ordinary Earth wallpapers faster.
-See the [scene-file guide](https://github.com/blogabe/xplanet-renderer/blob/main/docs/scene-files.md) for the `[spice]` section and an example kernel.
-
-Install the CSPICE variant once and upgrade that same formula to keep the
-feature enabled. No kit or feature flag needs to be added on later upgrades.
+Starting with 2.2.1, [`xplanet2`](xplanet2.rb) is the only Xplanet 2
+formula. It builds from pinned source with CSPICE on Apple silicon running
+macOS Sequoia (15) or later. The separate 1.6.2 `xplanet` formula is unchanged.
 
 ```zsh
-brew install blogabe/xplanet/xplanet2-cspice
-xplanet2 -version  # Look for CSPICE_N followed by the toolkit version.
+brew install blogabe/xplanet/xplanet2
+xplanet2 -version  # Check for CSPICE_N followed by the toolkit version.
 ```
 
-```zsh
-brew update
-brew upgrade blogabe/xplanet/xplanet2-cspice
-```
+Homebrew installs the build dependencies, including Rust. This is a source
+build, not a bottle. On Intel Mac, Linux or Windows, see the [full Xplanet
+portable install guide](https://github.com/blogabe/Xplanet/blob/main/docs/portable-install.md)
+instead.
 
-If the standard Xplanet 2 formula is already installed, switch when no v2
-wallpaper job is running: `brew uninstall blogabe/xplanet/xplanet2`, then
-install the CSPICE variant. Do not uninstall `xplanet` (1.6.2). For a
-launcher-managed desktop, select CSPICE through
-`./scripts/xplanet.sh install --homebrew-v2-cspice --defaults` from the
-launcher checkout. After it saves the Homebrew binding,
-`./scripts/xplanet.sh update --keep-options` keeps the same variant.
-Review and reselect a previously saved TOML scene after replacing its renderer.
+If you already use `xplanet2`, stay on that name. For a standalone upgrade,
+run `brew update`, then
+`HOMEBREW_NO_INSTALL_CLEANUP=1 brew upgrade blogabe/xplanet/xplanet2`.
+For a managed install, follow the [launcher update and rollback
+instructions](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#xplanet-build-choices).
+Re-review and select a saved scene after its renderer changes.
+
+If you use the retired 2.2.0 `xplanet2-cspice` keg, switch to `xplanet2`
+once the 2.2.1 tap is live. Follow the [launcher switch and rollback
+procedure](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#switch-homebrew-variants)
+for a managed install. For a standalone install, run `brew unlink xplanet2-cspice` if the old keg
+is linked, then run `HOMEBREW_NO_INSTALL_CLEANUP=1 brew install blogabe/xplanet/xplanet2`.
+Verify the new version and CSPICE before removing the old keg. On failure,
+unlink the new keg if linked and relink the old one. Never force links or
+uninstall 1.6.2 `xplanet` as part of the switch.
+
+CSPICE reads JPL or mission-provided SPK (`.bsp`) kernels. It does not
+download them or change ordinary scenes, which still use the built-in
+ephemerides. See the [scene-file guide](https://github.com/blogabe/xplanet-renderer/blob/main/docs/scene-files.md)
+for the `[spice]` section.
 
 ## Xplanet 1.6.2 installation
 
