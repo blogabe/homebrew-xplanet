@@ -20,7 +20,7 @@ xplanet2 -version  # Check for CSPICE_N followed by the toolkit version.
 ```
 
 Homebrew installs the build dependencies, including Rust. This is a source
-build, not a bottle. On Intel Mac, Linux or Windows, see the [full Xplanet
+build, not a bottle. On Intel Mac, Linux, or Windows, see the [full Xplanet
 portable install guide](https://github.com/blogabe/Xplanet/blob/main/docs/portable-install.md)
 instead.
 
