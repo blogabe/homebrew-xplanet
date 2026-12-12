@@ -31,8 +31,8 @@ For a managed install, follow the [launcher update and rollback
 instructions](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#xplanet-build-choices).
 Re-review and select a saved scene after its renderer changes.
 
-If you use the retired 2.2.0 `xplanet2-cspice` keg, switch to `xplanet2`
-once the 2.2.1 tap is live. Follow the [launcher switch and rollback
+If you use the retired 2.2.0 `xplanet2-cspice` keg, switch to the
+current `xplanet2` formula. Follow the [launcher switch and rollback
 procedure](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#switch-homebrew-variants)
 for a managed install. For a standalone install, run `brew unlink xplanet2-cspice` if the old keg
 is linked, then run `HOMEBREW_NO_INSTALL_CLEANUP=1 brew install blogabe/xplanet/xplanet2`.
