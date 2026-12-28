@@ -10,7 +10,7 @@ fail()
 
 usage()
 {
-    fail 'usage: verify-release-asset.sh [--formula xplanet|xplanet2|xplanet2-cspice | --paired-v2] TAP_COMMIT [LOCAL_ARCHIVE]'
+    fail 'usage: verify-release-asset.sh [--formula xplanet|xplanet2] TAP_COMMIT [LOCAL_ARCHIVE]'
 }
 
 selection=xplanet
@@ -18,12 +18,8 @@ case "${1:-}" in
     --formula)
         [ "$#" -ge 2 ] || usage
         selection=$2
-        case "$selection" in xplanet|xplanet2|xplanet2-cspice) ;; *) usage ;; esac
+        case "$selection" in xplanet|xplanet2) ;; *) usage ;; esac
         shift 2
-        ;;
-    --paired-v2)
-        selection=paired-v2
-        shift
         ;;
 esac
 
@@ -59,17 +55,7 @@ field()
     printf '%s\n' "$formula" | sed -n "s/^  $1 \"\([^\"]*\)\"$/\1/p"
 }
 
-case "$selection" in
-    paired-v2)
-        read_formula xplanet2
-        first_url=$url
-        first_hash=$expected
-        read_formula xplanet2-cspice
-        [ "$url" = "$first_url" ] && [ "$expected" = "$first_hash" ] ||
-            fail 'the standard and CSPICE formulas pin different source archives'
-        ;;
-    *) read_formula "$selection" ;;
-esac
+read_formula "$selection"
 
 source='named release download'
 if [ "$#" -eq 2 ]; then
