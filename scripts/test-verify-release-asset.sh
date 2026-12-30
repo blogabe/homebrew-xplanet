@@ -15,7 +15,7 @@ cp "$here/verify-release-asset.sh" scripts/
 printf 'source fixture\n' > source
 hash=$(shasum -a 256 < source)
 hash=${hash%% *}
-for name in xplanet xplanet2 xplanet2-cspice; do
+for name in xplanet xplanet2; do
     case "$name" in
         xplanet) url=https://github.com/blogabe/xplanet-legacy/releases/download/v1.6.2/xplanet-1.6.2.tar.gz; version=1.6.2 ;;
         *) url=https://github.com/blogabe/xplanet-renderer/releases/download/v2.0.2/xplanet-2.0.2-source.tar.gz; version=2.0.2 ;;
@@ -35,39 +35,25 @@ fail_if_ok()
 }
 verify "$base" source | grep -qx 'verified_source=local copy only'
 verify --formula xplanet2 "$base" source | grep -qx 'formula=xplanet2'
-verify --formula xplanet2-cspice "$base" source | grep -qx 'formula=xplanet2-cspice'
-verify --paired-v2 "$base" source | grep -qx 'formula=paired-v2'
 printf 'changed asset\n' > other
-fail_if_ok verify --paired-v2 "$base" other
+fail_if_ok verify --formula xplanet2 "$base" other
 grep -q 'archive SHA-256 does not match' stderr
 fail_if_ok verify --formula unknown "$base" source
-fail_if_ok verify --paired-v2 HEAD source
-printf '  sha256 "%s"\n' "$hash" >> xplanet2-cspice.rb
-git add xplanet2-cspice.rb
+fail_if_ok verify --formula xplanet2 HEAD source
+printf '  sha256 "%s"\n' "$hash" >> xplanet2.rb
+git add xplanet2.rb
 git commit -qm duplicate
-fail_if_ok verify --paired-v2 "$(git rev-parse HEAD)" source
+fail_if_ok verify --formula xplanet2 "$(git rev-parse HEAD)" source
 grep -q 'exactly one SHA-256' stderr
-git checkout "$base" -- xplanet2-cspice.rb
-other=$(shasum -a 256 < other)
-sed "s/$hash/${other%% *}/" xplanet2-cspice.rb > changed
-mv changed xplanet2-cspice.rb
-git add xplanet2-cspice.rb
-git commit -qm disagree
-fail_if_ok verify --paired-v2 "$(git rev-parse HEAD)" source
-grep -q 'formulas pin different source archives' stderr
-git checkout "$base" -- xplanet2-cspice.rb
-sed 's|https://github.com/|https://example.invalid/|' xplanet2-cspice.rb > changed
-mv changed xplanet2-cspice.rb
-git add xplanet2-cspice.rb
+git checkout "$base" -- xplanet2.rb
+sed 's|https://github.com/|https://example.invalid/|' xplanet2.rb > changed
+mv changed xplanet2.rb
+git add xplanet2.rb
 git commit -qm 'invalid URL'
-fail_if_ok verify --paired-v2 "$(git rev-parse HEAD)" source
+fail_if_ok verify --formula xplanet2 "$(git rev-parse HEAD)" source
 grep -q 'URL is not its named release tarball' stderr
-# The release cutover removes the variant while historical commits stay verifiable.
-git rm -q xplanet2-cspice.rb
-git commit -qm 'canonical formula only'
-canonical=$(git rev-parse HEAD)
-verify --formula xplanet2 "$canonical" source | grep -qx 'formula=xplanet2'
-fail_if_ok verify --formula xplanet2-cspice "$canonical" source
-grep -q 'no xplanet2-cspice.rb' stderr
-verify --paired-v2 "$base" source | grep -qx 'formula=paired-v2'
+git rm -q xplanet2.rb
+git commit -qm 'no formula'
+fail_if_ok verify --formula xplanet2 "$(git rev-parse HEAD)" source
+grep -q 'no xplanet2.rb' stderr
 printf 'Release pin fixtures passed.\n'

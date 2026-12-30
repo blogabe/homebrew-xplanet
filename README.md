@@ -31,15 +31,6 @@ For a managed install, follow the [launcher update and rollback
 instructions](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#xplanet-build-choices).
 Re-review and select a saved scene after its renderer changes.
 
-If you use the retired 2.2.0 `xplanet2-cspice` keg, switch to the
-current `xplanet2` formula. Follow the [launcher switch and rollback
-procedure](https://github.com/blogabe/Xplanet/blob/main/docs/management.md#switch-homebrew-variants)
-for a managed install. For a standalone install, run `brew unlink xplanet2-cspice` if the old keg
-is linked, then run `HOMEBREW_NO_INSTALL_CLEANUP=1 brew install blogabe/xplanet/xplanet2`.
-Verify the new version and CSPICE before removing the old keg. On failure,
-unlink the new keg if linked and relink the old one. Never force links or
-uninstall 1.6.2 `xplanet` as part of the switch.
-
 CSPICE reads JPL or mission-provided SPK (`.bsp`) kernels. It does not
 download them or change ordinary scenes, which still use the built-in
 ephemerides. See the [scene-file guide](https://github.com/blogabe/xplanet-renderer/blob/main/docs/scene-files.md)
