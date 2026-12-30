@@ -5,7 +5,6 @@ on:
     paths:
       - 'xplanet.rb'
       - 'xplanet2.rb'
-      - 'xplanet2-cspice.rb'
       - 'scripts/verify-release-asset.sh'
       - 'scripts/test-verify-release-asset.sh'
       - '.github/workflows/release-pins.yml'
@@ -14,7 +13,6 @@ on:
     paths:
       - 'xplanet.rb'
       - 'xplanet2.rb'
-      - 'xplanet2-cspice.rb'
       - 'scripts/verify-release-asset.sh'
       - 'scripts/test-verify-release-asset.sh'
       - '.github/workflows/release-pins.yml'
